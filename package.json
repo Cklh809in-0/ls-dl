@@ -1,0 +1,15 @@
+{
+  "name": "on-tap-su-dia-9",
+  "version": "1.0.0",
+  "description": "Web ôn tập và tự kiểm tra 50 câu trắc nghiệm và 10 câu tự luận cuối kì I môn Lịch sử – Địa lí 9",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "lan": "node server.js --lan",
+    "check": "node --check server.js && node --check questions.js && node --check app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
