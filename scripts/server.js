@@ -6,7 +6,7 @@ const os = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const ROOT_DIR = path.join(__dirname, "..");
+const ROOT_DIR = path.join(__dirname, "..", "public");
 const PORT = Number(process.env.PORT) || 8765;
 const USE_LAN = process.argv.includes("--lan");
 const HOST = process.env.HOST || (USE_LAN ? "0.0.0.0" : "127.0.0.1");

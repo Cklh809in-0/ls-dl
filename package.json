@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node scripts/server.js",
     "lan": "node scripts/server.js --lan",
-    "check": "node --check scripts/server.js && node --check questions.js && node --check app.js"
+    "check": "node --check scripts/server.js && node --check public/questions.js && node --check public/app.js"
   },
   "engines": {
     "node": ">=18"
