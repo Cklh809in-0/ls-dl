@@ -1,6 +1,5 @@
-/* Bộ 50 câu trắc nghiệm cuối kì I — Lịch sử & Địa lí 9 */
 window.QUIZ_BANK = [
-  /* PHẦN LỊCH SỬ (25 câu) */
+
   {
     id: "ls-1",
     subject: "history",
@@ -377,7 +376,6 @@ window.QUIZ_BANK = [
     explanation: "Sau độc lập, nhiệm vụ trọng tâm là củng cố độc lập và phát triển kinh tế – xã hội."
   },
 
-  /* PHẦN ĐỊA LÍ (25 câu) */
   {
     id: "dl-1",
     subject: "geo",

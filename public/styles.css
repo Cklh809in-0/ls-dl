@@ -113,7 +113,6 @@ a:focus-visible {
   border: 0;
 }
 
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -218,7 +217,6 @@ a:focus-visible {
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
-
 
 @keyframes fadeRise {
   from {
@@ -405,7 +403,6 @@ a:focus-visible {
 .review-list.is-entering .review-item:nth-child(5) { animation-delay: 140ms; }
 .review-list.is-entering .review-item:nth-child(6) { animation-delay: 175ms; }
 
-
 .home-shell {
   min-height: 100vh;
   min-height: 100dvh;
@@ -462,7 +459,6 @@ a:focus-visible {
   color: var(--text-secondary);
 }
 
-
 .resume-bar {
   display: flex;
   align-items: center;
@@ -498,7 +494,6 @@ a:focus-visible {
   gap: 8px;
   flex-shrink: 0;
 }
-
 
 .setup-card {
   background-color: var(--surface);
@@ -586,7 +581,6 @@ a:focus-visible {
   opacity: 0;
 }
 
-
 .toggle-list {
   display: flex;
   flex-direction: column;
@@ -653,7 +647,6 @@ a:focus-visible {
   padding-top: 4px;
 }
 
-
 .subject-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -695,7 +688,6 @@ a:focus-visible {
   color: var(--text-muted);
   text-align: center;
 }
-
 
 .quiz-shell {
   min-height: 100vh;
@@ -815,7 +807,6 @@ a:focus-visible {
   transform-origin: left center;
   transition: transform var(--t-slow) var(--ease);
 }
-
 
 .quiz-main {
   flex: 1;
@@ -942,7 +933,6 @@ a:focus-visible {
   letter-spacing: -0.01em;
 }
 
-
 .options {
   display: flex;
   flex-direction: column;
@@ -1021,7 +1011,6 @@ a:focus-visible {
   display: none;
 }
 
-
 .option.is-selected {
   background-color: var(--accent-soft);
   border-color: var(--accent-border);
@@ -1032,7 +1021,6 @@ a:focus-visible {
   border-color: var(--accent);
   color: var(--bg);
 }
-
 
 .option.is-correct {
   background-color: var(--ok-soft);
@@ -1067,7 +1055,6 @@ a:focus-visible {
 .option.is-muted {
   opacity: 0.52;
 }
-
 
 .feedback {
   display: flex;
@@ -1110,7 +1097,6 @@ a:focus-visible {
   color: var(--text-secondary);
 }
 
-
 .quiz-nav {
   position: fixed;
   left: 0;
@@ -1145,7 +1131,6 @@ a:focus-visible {
   align-items: center;
   gap: 6px;
 }
-
 
 .sidebar {
   display: none;
@@ -1313,7 +1298,6 @@ a:focus-visible {
   border-radius: 999px;
 }
 
-
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -1371,7 +1355,6 @@ a:focus-visible {
   flex-direction: column;
   gap: 16px;
 }
-
 
 .result-shell {
   min-height: 100vh;
@@ -1529,7 +1512,6 @@ a:focus-visible {
   flex: 1 1 160px;
 }
 
-
 .review-section {
   display: flex;
   flex-direction: column;
@@ -1676,7 +1658,6 @@ a:focus-visible {
   border-radius: var(--r-control);
 }
 
-
 .modal-root {
   position: fixed;
   inset: 0;
@@ -1732,7 +1713,6 @@ a:focus-visible {
   height: 40px;
   padding: 0 16px;
 }
-
 
 @media (min-width: 960px) {
   .home-shell {
@@ -1868,9 +1848,6 @@ a:focus-visible {
   }
 }
 
-
-
-
 #app {
   position: relative;
   isolation: isolate;
@@ -1898,7 +1875,6 @@ a:focus-visible {
     transform: translate3d(2%, 2.5%, 0) scale(1.06);
   }
 }
-
 
 .btn,
 .option,
@@ -1934,7 +1910,6 @@ a:focus-visible {
   }
 }
 
-
 .flag-btn.is-flagged svg {
   animation: flagPop 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1950,7 +1925,6 @@ a:focus-visible {
     transform: scale(1) rotate(0deg);
   }
 }
-
 
 .progress-fill {
   position: relative;
@@ -1981,7 +1955,6 @@ a:focus-visible {
   }
 }
 
-
 .stat-card {
   transition: transform var(--t-mid) var(--ease),
               border-color var(--t-mid) var(--ease);
@@ -1999,7 +1972,6 @@ a:focus-visible {
 .option:active:not(:disabled) {
   transform: scale(0.985);
 }
-
 
 .fx-layer {
   position: fixed;
@@ -2031,7 +2003,6 @@ a:focus-visible {
   }
 }
 
-
 .result-score {
   animation: scoreRise 460ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -2060,7 +2031,6 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
-
 
 .flashcard {
   --flip-duration: 620ms;

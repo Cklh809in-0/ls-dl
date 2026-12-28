@@ -19,7 +19,6 @@
     flag: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 3.5L16 11H5"/></svg>`
   };
 
-  /* ---------- Storage helpers ---------- */
   function loadJSON(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -33,7 +32,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      /* ignore quota/private-mode errors */
+
     }
   }
 
@@ -41,11 +40,10 @@
     try {
       localStorage.removeItem(key);
     } catch {
-      /* ignore */
+
     }
   }
 
-  /* ---------- Persistent stats ---------- */
   const defaultStats = {
     historyBest: null,
     geoBest: null,
@@ -56,10 +54,9 @@
   if (!Array.isArray(stats.wrongIds)) stats.wrongIds = [];
   stats.wrongIds = stats.wrongIds.filter((id) => BANK_BY_ID.has(id));
 
-  /* ---------- App state ---------- */
   const prefs = {
-    subject: "all", // "all" | "history" | "geo"
-    mode: "practice", // "practice" | "exam"
+    subject: "all",
+    mode: "practice",
     shuffleQuestions: true,
     shuffleOptions: true,
     effects: true
@@ -90,12 +87,12 @@
   }
 
   let state = {
-    view: "home", // "home" | "quiz" | "result"
+    view: "home",
     session: null,
-    reviewFilter: "all", // "all" | "wrong" | "correct"
+    reviewFilter: "all",
     drawerOpen: false,
     modalOpen: false,
-    navDir: "enter" // "enter" | "next" | "prev"
+    navDir: "enter"
   };
 
   let scoreAnimFrame = 0;
@@ -109,7 +106,6 @@
   const drawerCloseEl = document.getElementById("drawer-close");
   const modalRootEl = document.getElementById("modal-root");
 
-  /* ---------- Effects layer ---------- */
   function clearFx() {
     const layer = document.getElementById("fx-layer");
     if (layer) layer.innerHTML = "";
@@ -140,7 +136,6 @@
     }
   }
 
-  /* ---------- Helpers ---------- */
   function esc(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -187,7 +182,7 @@
   function restartAnim(el, className) {
     if (!el || !effectsOn()) return;
     el.classList.remove(className);
-    // force reflow so keyframe replays cleanly
+
     void el.offsetWidth;
     el.classList.add(className);
   }
@@ -316,7 +311,6 @@
       : `Nộp bài (${counts.answered}/${counts.total})`;
   }
 
-  /* ---------- Session actions ---------- */
   function startSession({ subject, mode, shuffleQuestions, shuffleOptions, customIds = null }) {
     cancelScoreAnim();
     let pool;
@@ -376,13 +370,11 @@
     const q = BANK_BY_ID.get(item.id);
     if (!q) return;
 
-    // Practice mode locks after answering so student can review feedback
     if (s.mode === "practice" && s.answers[item.id] !== undefined) return;
 
     const origIdx = item.order[displayIdx];
     s.answers[item.id] = origIdx;
 
-    // Update persistent wrong-answer log immediately for practice feedback
     if (s.mode === "practice") {
       updateWrongLog(item.id, origIdx === q.answer);
     }
@@ -511,7 +503,6 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- Drawer ---------- */
   function openDrawer() {
     if (!state.session) return;
     state.drawerOpen = true;
@@ -544,7 +535,6 @@
     });
   }
 
-  /* ---------- Home view (in-place toggle/segment transitions) ---------- */
   function setupFlashcards() {
     const panel = appEl.querySelector("#essay-panel");
     const filters = panel.querySelectorAll("[data-deck]");
@@ -775,7 +765,6 @@
     }));
     setupFlashcards();
 
-    // Patch active states in place so switches & pills animate smoothly
     appEl.querySelectorAll("[data-subject]").forEach((btn) => {
       btn.addEventListener("click", () => {
         prefs.subject = btn.dataset.subject;
@@ -855,7 +844,6 @@
     }
   }
 
-  /* ---------- Answer sheet ---------- */
   function buildAnswerSheetHTML(s, includeHeader = true) {
     const counts = getSessionCounts(s);
     const hasBoth =
@@ -954,21 +942,18 @@
     if (finishBtn) finishBtn.addEventListener("click", requestFinish);
   }
 
-  /* ---------- Quiz view (in-place patching for smooth morphs) ---------- */
   function patchQuizAfterAnswer(s, item, q, chosenOrig) {
     const counts = getSessionCounts(s);
     const isPractice = s.mode === "practice";
     const isOk = chosenOrig === q.answer;
     const isLast = s.index === s.items.length - 1;
 
-    // 1. Update progress bar smoothly via transform: scaleX
     const progressEl = appEl.querySelector(".progress-fill");
     if (progressEl) {
       const ratio = counts.total ? counts.answered / counts.total : 0;
       progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
 
-    // 2. Update option buttons in place so colors/borders transition cleanly
     const cardEl = appEl.querySelector(".question-card");
     if (cardEl) cardEl.classList.remove("has-option-stagger");
 
@@ -1009,7 +994,6 @@
       }
     });
 
-    // 3. Reveal explanation banner smoothly in Practice mode
     if (isPractice) {
       const slot = appEl.querySelector("#feedback-slot");
       if (slot) {
@@ -1026,7 +1010,6 @@
       }
     }
 
-    // 4. Update tallies and counters with subtle bump
     const okEl = appEl.querySelector("#tally-ok");
     const errEl = appEl.querySelector("#tally-err");
     const examCountEl = appEl.querySelector("#tally-exam");
@@ -1071,7 +1054,6 @@
     const sidebarCount = appEl.querySelector("#sidebar-count");
     if (sidebarCount) sidebarCount.textContent = `${counts.answered}/${counts.total}`;
 
-    // 5. Update the matching cell in the desktop sidebar with subtle tick
     const cell = appEl.querySelector(`.sidebar [data-jump="${s.index}"]`);
     if (cell) {
       cell.classList.remove("is-answered", "is-ok", "is-err");
@@ -1080,7 +1062,6 @@
       restartAnim(cell, "is-tick");
     }
 
-    // 6. Update finish button label & primary style
     const finishBtn = appEl.querySelector('.sidebar [data-action="finish"]');
     if (finishBtn) {
       finishBtn.textContent = getSubmitLabel(s, counts);
@@ -1088,7 +1069,6 @@
       finishBtn.classList.toggle("btn-secondary", counts.answered !== counts.total);
     }
 
-    // 7. Promote "Câu tiếp" button after answering in Practice mode
     const nextBtn = appEl.querySelector('[data-action="next"]');
     if (nextBtn && (isLast || isPractice)) {
       nextBtn.classList.remove("btn-secondary");
@@ -1299,7 +1279,6 @@
     startTimer();
   }
 
-  /* ---------- Result view ---------- */
   function buildReviewListHTML(s, filter) {
     const entries = s.items
       .map((item, idx) => {
@@ -1371,7 +1350,7 @@
 
     function step(now) {
       const t = Math.min(1, (now - start) / duration);
-      // ease-out cubic matching calm settle
+
       const eased = 1 - Math.pow(1 - t, 3);
       const val = Math.round(counts.correct * eased);
       scoreEl.textContent = `${val}/${counts.total}`;
@@ -1576,7 +1555,6 @@
     else renderResult(animate);
   }
 
-  /* ---------- Ripple effect on press ---------- */
   const RIPPLE_SELECTOR =
     ".btn, .option, .seg-btn, .sheet-cell, .flag-btn, .sheet-toggle, .filter-pill, .toggle-row, .icon-btn";
 
@@ -1598,7 +1576,6 @@
     target.appendChild(span);
   });
 
-  /* ---------- Keyboard shortcuts ---------- */
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && state.modalOpen) {
       closeModal();
